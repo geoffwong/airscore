@@ -264,7 +264,7 @@ if (reqexists('updatetask'))
 
     $TaskType = reqsval('tasktype');
     $Interval = reqival('interval');
-    $regPk = addslashes($_REQUEST['region']);
+    $regPk = reqival('region');
     $departure = addslashes($_REQUEST['departure']);
     $arrival = addslashes($_REQUEST['arrival']);
     $height = addslashes($_REQUEST['height']);
@@ -342,12 +342,12 @@ if (reqexists('add'))
 {
     check_admin('admin',$usePk,$comPk);
 
-    $waynum = addslashes($_REQUEST['number']);
+    $waynum = reqival('number');
     $waytype = reqsval('waytype');
     $how = reqsval('how');
     $shape = reqsval('shape');
-    $radius = addslashes($_REQUEST['radius']);
-    $rwppk = addslashes($_REQUEST['waypoint']);
+    $radius = reqival('radius');
+    $rwppk = reqival('waypoint');
     if ($waynum == '')
     {
         $sql = "SELECT max(tawNumber) as maxNum FROM tblTaskWaypoint where tasPk=$tasPk";

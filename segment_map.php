@@ -24,7 +24,7 @@ echo "map.addControl(new GMapTypeControl());\n";
 
 $link = db_connect();
 
-$trackid = $_REQUEST['trackid'];
+$trackid = reqival('trackid');
 
 $tasPk=0;
 $comName='airScore OLC';
@@ -143,8 +143,8 @@ if ($tasPk > 0)
 
 <?php
 echo "<div id=\"vhead\"><h1>$comName $tasName</h1></div>\n";
-$trackid = $_REQUEST['trackid'];
-$comPk = intval($_REQUEST['comPk']);
+$trackid = reqival('trackid');
+$comPk = reqival('comPk');
 menubar($comPk);
 
 $link = db_connect();

@@ -12,8 +12,8 @@ menubar($comPk);
 
 //$link = dbconnect();
 
-$return = $_REQUEST['return'];
-$action = $_REQUEST['action'];
+$return = reqsval('return');
+$action = reqsval('action');
 
 // Confirm buttons
 echo "<p><p><center>\n";
@@ -24,7 +24,8 @@ echo "<td><button type=\"submit\" name=\"$return\" value=\"cancel\">Cancel</butt
 echo "</tr></table>\n";
 foreach ($_REQUEST as $key => $value)
 {
-    echo "<input type=\"hidden\" name=\"$key\" value=\"$value\">";
+    $val = addslashes($value);
+    echo "<input type=\"hidden\" name=\"$key\" value=\"$val\">";
 }
 echo "</form>\n";
 echo "</center>\n";
