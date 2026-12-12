@@ -59,9 +59,11 @@ function accept_track($comPk, $usePk, $until, $restrict)
     $member = 1;
     $link = db_connect();
 
-    $query = "select pilPk, pilHGFA, pilCIVL from tblPilot where pilLastName='$name'";
-    $result = mysql_query($query) or json_die('Query failed: ' . mysql_error());
-    while ($row=mysql_fetch_array($result, MYSQL_ASSOC))
+    $stmt = $link->prepare("select pilPk, pilHGFA, pilCIVL from tblPilot where pilLastName=?");
+    $stmt->bind_param("s", $name);
+    $stmt->execute() or json_die('Query failed: ' . mysql_error());
+    $result = $stmt->get_result();
+    while ($row = $result->fetch_assoc())
     {
         if ($hgfa == $row['pilHGFA'])
         {
@@ -82,8 +84,9 @@ function accept_track($comPk, $usePk, $until, $restrict)
         if (reqival('create_missing_pilot') == 1)
         {
             $firstname = strtolower(trim(reqsval('firstname')));
-            $query = "insert into tblPilot(pilLastName, pilFirstName,  pilCIVL) values ('$name', $firstname, $hgfa)";
-            $result = mysql_query($query) or json_die('Query failed: ' . mysql_error());
+            $stmt = $link->prepare("insert into tblPilot(pilLastName, pilFirstName, pilCIVL) values (?, ?, ?)");
+            $stmt->bind_param("ssi", $name, $firstname, $hgfa);
+            $stmt->execute();
             $pilPk = mysql_insert_id();
         }
     }
@@ -91,7 +94,9 @@ function accept_track($comPk, $usePk, $until, $restrict)
     // safety
     if ($pilPk == 0 || $pilPk == '')
     {
-        json_die_code('unregistered', "unknown pilot");
+        $cgi = var_export($_REQUEST,true);
+        error_log($cgi);
+        json_die_code('unregistered', $query);
     }
 
     if ($restrict == 'registered')
@@ -112,7 +117,9 @@ function accept_track($comPk, $usePk, $until, $restrict)
 
     if ($member == 0)
     {
-        json_die_code('unregistered', $query);
+        $cgi = var_export($_REQUEST,true);
+        error_log($cgi);
+        json_die_code('unregistered(2)', $query);
     }
 
     // Copy the upload so I can use it later ..
