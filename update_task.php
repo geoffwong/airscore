@@ -27,18 +27,22 @@ function update_task($link,$tasPk, $old)
     $oldfinish = $old['tasFinishTime'];
     $oldstop = $old['tasStoppedTime'];
     $oldtype = $old['tasTaskType'];
+    $oldssopen = $old['tasSSOpen'];
 
-    $sql = "select T.*, TW.* from tblTask T left outer join tblTaskWaypoint TW on T.tasPk=TW.tasPk and TW.tawType='goal' where T.tasPk=$tasPk";
-    $result = mysql_query($sql,$link) 
+    $stmt = $link->prepare("select T.*, TW.* from tblTask T left outer join tblTaskWaypoint TW on T.tasPk=TW.tasPk and TW.tawType='goal' where T.tasPk=?");
+    $stmt->bind_param("i", $tasPk);
+    $stmt->execute()
         or die('Task not associated correctly with a competition: ' . mysql_error());
-    $row = mysql_fetch_array($result, MYSQL_ASSOC);
-
+    $result = $stmt->get_result();
+    $row = $result->fetch_assoc();
+ 
     # we should re-verify all tracks if start/finish changed!
     $newstart = $row['tasStartTime'];
     $newclose = $row['tasStartCloseTime'];
     $newfinish = $row['tasFinishTime'];
     $newstop = $row['tasStoppedTime'];
     $newtype = $row['tasTaskType'];
+    $newssopen = $row['tasSSOpen'];
     $goal = $row['tawType'];
 
     # FIX: how about Free-bearing?
@@ -54,7 +58,7 @@ function update_task($link,$tasPk, $old)
         $retv = 0;
         exec(BINDIR . "task_up.pl $tasPk 3", $out, $retv);
     }
-    elseif ($goal == 'goal' && ($newstart != $oldstart or $newfinish != $oldfinish or $oldtype != $newtype or $oldclose != $newclose or $oldstop != $newstop))
+    elseif ($goal == 'goal' && ($newstart != $oldstart or $newfinish != $oldfinish or $oldtype != $newtype or $oldclose != $newclose or $oldstop != $newstop or $oldssopen != $newssopen))
     {
         $out = '';
         $retv = 0;
