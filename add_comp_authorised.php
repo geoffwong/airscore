@@ -22,10 +22,10 @@ if (!is_admin('admin', $authed, $comPk))
 
 if ($adminPk > 0)
 {
-	$query = "insert into tblCompAuth (usePk,comPk,useLevel) values ($adminPk,$comPk,'admin')";
+    $query = "insert into tblCompAuth (usePk,comPk,useLevel) values ($adminPk,$comPk,'admin')";
     $result = mysql_query($query, $link) or json_die('Administrator addition failed: ' . mysql_error());
 
-	$query = "select * from tblUser where usePk=$adminPk";
+    $query = "select * from tblUser where usePk=$adminPk";
     $result = mysql_query($query, $link) or json_die('Administrator query failed: ' . mysql_error());
     $admin = [];
     if ($row = mysql_fetch_array($result, MYSQL_ASSOC))
@@ -33,13 +33,13 @@ if ($adminPk > 0)
         $admin = [ $row['usePk'], $row['useLogin'], $row['useEmail'], '' ];
     }
 
-	$res['result'] = "ok";
-	$res['data'] = $admin;
-	print json_encode($res);
+    $res['result'] = "ok";
+    $res['data'] = $admin;
+    print json_encode($res);
 }
 else
 {
-	json_die("Unknown administrator: $adminPk");
+    json_die("Unknown administrator: $adminPk");
 }
 
 ?>

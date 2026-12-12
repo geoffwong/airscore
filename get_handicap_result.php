@@ -120,7 +120,7 @@ function pilot_distance($task, $pildist, $Adistance)
 
 function points_weight($task)
 {
-	$gapval = [];
+    $gapval = [];
 
     $quality = $task['tasQuality'];
     $x = $task['tasPilotsGoal'] / $task['tasPilotsLaunched'];
@@ -168,7 +168,7 @@ function regap($results, $task, $formula)
     $gapval = points_weight($task, $formula);
 
     # Score each pilot now 
-	$rescore = [];
+    $rescore = [];
     $count = 1;
 
     foreach ( $results as $pil )
@@ -215,7 +215,7 @@ function regap($results, $task, $formula)
         $rescore[] = $pil;
     }
 
-	return $rescore;
+    return $rescore;
 }
 
 

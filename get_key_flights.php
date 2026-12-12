@@ -35,18 +35,18 @@ function get_track_info($link,$comPk)
         $ret['comp'] = $row;
     }
 
-	$tracks = [];
+    $tracks = [];
 
     # Most recent track
-	$sql = "select T.traPk, T.traLength, T.traScore from tblComTaskTrack CTT, tblTrack T where CTT.comPk=$comPk and T.traPk=CTT.traPk order by T.traDate desc";
-	$result = mysql_query($sql,$link) or json_die('get recent track failed: ' . mysql_error());
+    $sql = "select T.traPk, T.traLength, T.traScore from tblComTaskTrack CTT, tblTrack T where CTT.comPk=$comPk and T.traPk=CTT.traPk order by T.traDate desc";
+    $result = mysql_query($sql,$link) or json_die('get recent track failed: ' . mysql_error());
     $recent = [] ;
     $longest = 0;
     $longestPk = 0;
     $top = 0;
     $topPk = 0;
     $count = 0;
-	while ($row = mysql_fetch_array($result, MYSQL_ASSOC))
+    while ($row = mysql_fetch_array($result, MYSQL_ASSOC))
     {
         $traPk = $row["traPk"];
         if ($count < 2)
@@ -82,10 +82,10 @@ function get_track_info($link,$comPk)
         $tracks[] = get_track_detail($link, "Top Flight", $topPk);
     }
 
-	$ret['tracks'] = $tracks;
-	return $ret;
+    $ret['tracks'] = $tracks;
+    return $ret;
 }
-	
+    
 # 1. Find highest scoring, 2. Recent high scoring (or 2nd if == 1), 3. most recent (next most if == 1 or 2), random (not 1,2,3)
 
 # get tracks (interval 30)

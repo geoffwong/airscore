@@ -139,22 +139,22 @@ function add_xctrack_task($link, $tmpfile, $comPk, $name, $regPk, $createwpts, $
         if ($i < count($waypoints) - 1)
         {
             $next = $waypoints[$i + 1];
-			
-		    $lat1 = $wpt['waypoint']['lat'];
-		    $lon1 = $wpt['waypoint']['lon'];
-		    $r1 = $wpt['radius'];
-		
-		    $lat2 = $next['waypoint']['lat'];
-		    $lon2 = $next['waypoint']['lon'];
-		    $r2 = $next['radius'];
-		
-		    $distance = haversine($lat1, $lon1, $lat2, $lon2);
-		
+            
+            $lat1 = $wpt['waypoint']['lat'];
+            $lon1 = $wpt['waypoint']['lon'];
+            $r1 = $wpt['radius'];
+        
+            $lat2 = $next['waypoint']['lat'];
+            $lon2 = $next['waypoint']['lon'];
+            $r2 = $next['radius'];
+        
+            $distance = haversine($lat1, $lon1, $lat2, $lon2);
+        
             // PEDRO:
-		    // If the current cylinder is entirely inside the next, set the next as 'exit'
-		    if ($distance + $r1 <= $r2) {
-		        $waypoints[$i + 1]['type'] = "'exit'";
-		    }
+            // If the current cylinder is entirely inside the next, set the next as 'exit'
+            if ($distance + $r1 <= $r2) {
+                $waypoints[$i + 1]['type'] = "'exit'";
+            }
         }
 
         $wshape = "'circle'";
@@ -241,7 +241,7 @@ function add_task($link, $comPk, $name, $offset)
         $tasPk = mysql_insert_id();
     }
 
-	// Associate pre-submitted tracks
+    // Associate pre-submitted tracks
     $query = "select CTT.traPk from tblComTaskTrack CTT, tblTask T, tblTrack TR, tblCompetition C where CTT.comPk=$comPk and C.comPk=CTT.comPk and T.tasPk=$tasPk and CTT.traPk=TR.traPk and CTT.tasPk is null and TR.traStart > date_sub(T.tasStartTime, interval C.comTimeOffset+1 hour) and TR.traStart < date_sub(T.tasFinishTime, interval C.comTimeOffset hour)";
     $result = mysql_query($query,$link);
     $tracks = [];

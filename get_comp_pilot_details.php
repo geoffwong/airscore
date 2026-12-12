@@ -85,13 +85,13 @@ from    tblLadderComp LC
 
     $result = mysql_query($sql,$link) or json_die('Ladder query failed: ' . mysql_error());
     $tracks = [];
-	$incexternal = 0;
+    $incexternal = 0;
     $end = '';
     $start = '';
 
     while ($row = mysql_fetch_array($result, MYSQL_ASSOC))
     {
-		$nrow = [];
+        $nrow = [];
 
         $nrow[] = $row['tasDate'];
         $nrow[] = $row['comName'] . ' - ' . $row['tasName'];
@@ -107,7 +107,7 @@ from    tblLadderComp LC
         {
             $nrow[] = 0;
         }
-		$incexternal = $row['ladIncExternal'];
+        $incexternal = $row['ladIncExternal'];
         $start = $row['ladStart'];
         $end = $row['ladEnd'];
 
@@ -135,26 +135,26 @@ from    tblLadderComp LC
         $result = mysql_query($sql,$link) or json_die('Ladder (external) query failed: ' . mysql_error());
         while ($row = mysql_fetch_array($result, MYSQL_ASSOC))
         {
-			$nrow = [];
+            $nrow = [];
 
-        	$nrow[] = $row['comDateTo'];
-        	$nrow[] = $row['comName'] . ' - ' . $row['tasName'];
-        	$nrow[] = $row['lcValue'];
-        	$nrow[] = round($row['tasQuality'],2);
-	        $nrow[] = round($row['etrScore'], 0);
-	        $nrow[] = $row['tasTopScore'];
+            $nrow[] = $row['comDateTo'];
+            $nrow[] = $row['comName'] . ' - ' . $row['tasName'];
+            $nrow[] = $row['lcValue'];
+            $nrow[] = round($row['tasQuality'],2);
+            $nrow[] = round($row['etrScore'], 0);
+            $nrow[] = $row['tasTopScore'];
             if ($row['tasTopScore'] > 0)
             {
-        	    $nrow[] = round($row['ladScore']/$row['tasTopScore'], 0);
+                $nrow[] = round($row['ladScore']/$row['tasTopScore'], 0);
             }
             else
             {
-        	    $nrow[] = 0;
+                $nrow[] = 0;
             }
 
-        	$tracks[] = $nrow;
+            $tracks[] = $nrow;
         }
-	}
+    }
 
     return $tracks;
 }

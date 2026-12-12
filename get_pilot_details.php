@@ -40,10 +40,10 @@ function get_pilot_info($link, $pilPk)
         $info['best_place'] = $row['BestPlace'];
         $info['tasks'] = $row['TotalTasks'];
         $info['goal_perc'] = 0;
-	if ($row['TotalTasks'] > 0)
-	{
+    if ($row['TotalTasks'] > 0)
+    {
             $info['goal_perc'] = round($row['InGoal'] * 100 / $row['TotalTasks'],1) . '%';
-	}
+    }
         $info['goal_speed'] = round($row['GoalSpeed'], 1);
     }
 

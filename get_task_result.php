@@ -14,15 +14,15 @@ function task_result($link, $comPk, &$tsinfo, $tasPk, $fdhv)
     $sc = 0;
     $conditions = 0;
     $cc = 0;
-	$goalalt = 0;
+    $goalalt = 0;
 
-	foreach ($tsinfo['waypoints'] as $row)
-	{
-	    if ($row['tawType'] == 'goal')
-	    {
-	        $goalalt = $row['rwpAltitude'];
-	    }
-	}
+    foreach ($tsinfo['waypoints'] as $row)
+    {
+        if ($row['tawType'] == 'goal')
+        {
+            $goalalt = $row['rwpAltitude'];
+        }
+    }
 
     $count = 1;
     $sql = "select TR.*, T.*, P.* from tblTaskResult TR, tblTrack T, tblPilot P where TR.tasPk=$tasPk $fdhv and T.traPk=TR.traPk and P.pilPk=T.pilPk order by TR.tarScore desc, P.pilFirstName";

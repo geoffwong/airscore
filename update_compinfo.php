@@ -8,15 +8,15 @@ require_once 'dbextra.php';
 
 function get_latest_task($link, $comPk)
 {
-	$tasPk = 0;
- 	$sql = "select T.* from tblCompetition C, tblTask T where C.comPk=$comPk and T.comPk=C.comPk order by tasDate desc";
+    $tasPk = 0;
+     $sql = "select T.* from tblCompetition C, tblTask T where C.comPk=$comPk and T.comPk=C.comPk order by tasDate desc";
     $result = mysql_query($sql,$link) or die('get_lastest_task (comp) failed: ' . mysql_error());
 
     if ($row = mysql_fetch_array($result, MYSQL_ASSOC))
     {
-		$tasPk = $row['tasPk'];
-	}
-	return $tasPk;
+        $tasPk = $row['tasPk'];
+    }
+    return $tasPk;
 }
 
 function find_presub($link, $comPk)

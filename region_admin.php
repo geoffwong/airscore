@@ -192,7 +192,7 @@ function accept_waypoints($region,$link)
         echo "<b>Region ($region) already exists with that name.<br>";
         echo "</div></body></html>\n";
         exit(0);
-	}
+    }
 
     $query = "insert into tblRegion (regDescription) values ('$region')";
     $result = mysql_query($query) or die('Query failed: ' . mysql_error());
@@ -258,7 +258,7 @@ if (reqexists('create'))
         echo "<b>Region ($region) already exists with that name.<br>";
         echo "</div></body></html>\n";
         exit(0);
-	}
+    }
 
     $query = "insert into tblRegion (regDescription) values ('$region')";
     $result = mysql_query($query) or die('Create region failed: ' . mysql_error());

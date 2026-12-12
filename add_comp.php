@@ -70,10 +70,10 @@ $comPk = add_comp($link, $usePk);
 
 if ($comPk == -1)
 {
-	$res['result'] = 'error';
-	$res['error'] = 'Can\'t create a competition with no name';    
-	print json_encode($res);
-	return;
+    $res['result'] = 'error';
+    $res['error'] = 'Can\'t create a competition with no name';    
+    print json_encode($res);
+    return;
 }
 
 $res['result'] = 'ok';

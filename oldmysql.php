@@ -109,12 +109,12 @@ function mysql_result($result, $rown, $col)
 
 function mysql_num_rows($result) 
 {
-	return $result->num_rows;
+    return $result->num_rows;
 }
 
 function mysql_close($con=null) 
 {
-	return null;
+    return null;
 }
 
 }
@@ -123,7 +123,7 @@ if (!function_exists("split"))
 {
 function split($pattern, $string, $limit=-1) 
 {
-	return preg_split('/'.$pattern.'/', $string, $limit);
+    return preg_split('/'.$pattern.'/', $string, $limit);
 }
 }
 

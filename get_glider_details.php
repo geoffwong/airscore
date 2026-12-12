@@ -8,13 +8,13 @@ require_once 'xcdb.php';
 
 function get_gliders($link, $write)
 {
-	$query = "select * from tblGlider G";
-	$result = mysql_query($query,$link) or die("Unable to select glider information: " . mysql_error());
+    $query = "select * from tblGlider G";
+    $result = mysql_query($query,$link) or die("Unable to select glider information: " . mysql_error());
     $gliders = [];
     $estspeed = [];
     while ($row = mysql_fetch_array($result, MYSQL_ASSOC))
-	{
-     	$keyrow = [];
+    {
+        $keyrow = [];
         //$keyrow[] = $row['gliManufacturer'];
         $keyrow[] = $row['gliName'];
         $keyrow[] = $row['gliBottomWeight'];
@@ -30,7 +30,7 @@ function get_gliders($link, $write)
         $keyrow[] = $speed;
         $gliders[]= $keyrow;
         $estspeed[] = [ $row['gliPk'], $speed ];
-	}
+    }
 
     if ($write)
     {
@@ -38,8 +38,8 @@ function get_gliders($link, $write)
         {
             $id = $row[0];
             $speed = $row[1];
-    	    $query = "update tblGlider set gliEstimatedSpeed=$speed where gliPk=$id";
-    	    $result = mysql_query($query,$link) or json_die("Unable to update glider speed: " . $query);
+            $query = "update tblGlider set gliEstimatedSpeed=$speed where gliPk=$id";
+            $result = mysql_query($query,$link) or json_die("Unable to update glider speed: " . $query);
         }
     }
 

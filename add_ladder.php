@@ -19,10 +19,10 @@ function add_ladder($link, $usePk)
 
     if ($lname == '')
     {
-   		$res['result'] = 'error';
-   		$res['reason'] = 'Can\'t create a ladder with no name';    
-   		print json_encode($res);
-   		return;
+        $res['result'] = 'error';
+        $res['reason'] = 'Can\'t create a ladder with no name';    
+        print json_encode($res);
+        return;
     }
 
     $query = "insert into tblLadder (ladName, ladNationCode, ladStart, ladEnd, ladHow, ladParam, ladClass) value ('$lname','$nation', '$start', '$end', '$method', $param, '$cclass')";

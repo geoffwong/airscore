@@ -107,8 +107,8 @@ function get_all_regions($link)
     $result = mysql_query($sql,$link);
     while ($row = mysql_fetch_array($result, MYSQL_ASSOC))
     {
-    	$desc = $row['regDescription'];
-    	$regarr[$desc] = $row['regPk'];
+        $desc = $row['regDescription'];
+        $regarr[$desc] = $row['regPk'];
     }
     
     return $regarr;
