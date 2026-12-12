@@ -1,6 +1,7 @@
 <?php
 require_once('oldmysql.php');
 require_once('defines.php');
+
 function redirect($loc)
 {
     echo "<script language=\"JavaScript\" type=\"text/javascript\">";
@@ -9,6 +10,7 @@ function redirect($loc)
     echo "//-->\n";
     echo "</script>\n";
 }
+
 function db_connect()
 {
     $link = mysql_connect(MYSQLHOST, MYSQLUSER, MYSQLPASSWORD)
@@ -16,11 +18,16 @@ function db_connect()
     mysql_select_db(DATABASE) or die('Could not select database');
     return $link;
 }
+
 function is_admin($what,$usePk,$comPk)
 {
-    $query = "select useLevel from tblCompAuth where usePk=$usePk and comPk in ($comPk,-1)";
-    $result = mysql_query($query) or die('Admin check failed: ' . mysql_error());
-    while ($row = mysql_fetch_array($result, MYSQL_ASSOC))
+    $link = db_connect();
+    $stmt = $link->prepare("select useLevel from tblCompAuth where usePk=? and comPk in (?, -1)");
+    $stmt->bind_param("ii", $usePk, $comPk);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    while ($row = $result->fetch_assoc())
     {
         $level = $row['useLevel'];
         if ($what == $level) 
@@ -30,6 +37,7 @@ function is_admin($what,$usePk,$comPk)
     }
     return 0;
 }
+
 function check_admin($what,$usePk,$comPk)
 {
     if (is_admin($what,$usePk,$comPk))
@@ -40,6 +48,7 @@ function check_admin($what,$usePk,$comPk)
     //redirect('unauthorised.php');
     return 0;
 }
+
 function check_auth($region)
 {
     $link = db_connect();
@@ -50,14 +59,17 @@ function check_auth($region)
     {
         return 0;
     }
-    $magic = addslashes($_COOKIE['XCauth']);
-    $query = "select usePk from tblUserSession where useSession='$magic'";
-    $result = mysql_query($query) or die('Query failed: ' . mysql_error());
+    $magic = $_COOKIE['XCauth'];
+    $stmt = $link->prepare("select usePk from tblUserSession where useSession=?");
+    $stmt->bind_param("s", $magic);
+    $stmt->execute();
+    $result = $stmt->get_result();
     $usePk = 0;
-    if (mysql_num_rows($result) > 0)
+    if ($result->num_rows > 0)
     {
-        $usePk = mysql_result($result,0,0);
+        $usePk = $result->fetch_array()[0];
     }
+
     mysql_close($link);
 
     if (!$usePk) 
@@ -93,11 +105,13 @@ function menubar($comPk)
     if ($comPk != 0)
     {
         $link = db_connect();
-        $query = "select comName,comType from tblCompetition where comPk=$comPk";
-        $result = mysql_query($query) or die('Query failed: ' . mysql_error());
-        if (mysql_num_rows($result) > 0)
+        $stmt = $link->prepare("select comName,comType from tblCompetition where comPk=?");
+        $stmt->bind_param("i", $comPk);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        if ($result->num_rows > 0)
         {
-            $row = mysql_fetch_array($result, MYSQL_ASSOC);
+            $row = $result->fetch_assoc();
             $comName = $row['comName'];
             $comType =  $row['comType'];
         }
@@ -162,11 +176,13 @@ function adminbar($comPk)
     if ($comPk > 0)
     {
         $link = db_connect();
-        $query = "select comName,comType,comEntryRestrict from tblCompetition where comPk=$comPk";
-        $result = mysql_query($query) or die('Query failed: ' . mysql_error());
-        if (mysql_num_rows($result) > 0)
+        $stmt = $link->prepare("select comName,comType,comEntryRestrict from tblCompetition where comPk=?");
+        $stmt->bind_param("i", $comPk);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        if ($result->num_rows > 0)
         {
-            $row = mysql_fetch_array($result, MYSQL_ASSOC);
+            $row = $result->fetch_assoc();
             $comName = $row['comName'];
             $comType =  $row['comType'];
             $comEntryRestrict = $row['comEntryRestrict'];
@@ -219,10 +235,12 @@ function output_select($name,$selected,$options)
 }
 function waypoint_select($link,$tasPk,$name,$selected)
 {
-    $query="select distinct RW.* from tblTask T, tblRegion R, tblRegionWaypoint RW where T.tasPk=$tasPk and RW.regPk=R.regPk and R.regPk=T.regPk order by RW.rwpName";
-    $result = mysql_query($query) or die('Waypoint select failed: ' . mysql_error());
+    $stmt = $link->prepare("select distinct RW.* from tblTask T, tblRegion R, tblRegionWaypoint RW where T.tasPk=? and RW.regPk=R.regPk and R.regPk=T.regPk order by RW.rwpName");
+    $stmt->bind_param("i", $tasPk);
+    $stmt->execute();
+    $result = $stmt->get_result();
     $waypoints = [];
-    while ($row = mysql_fetch_array($result, MYSQL_ASSOC))
+    while ($row = $result->fetch_assoc())
     {
         $rwpPk = $row['rwpPk'];
         $rname = $row['rwpName'];
